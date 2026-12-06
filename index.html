@@ -37,7 +37,9 @@ nav{display:flex;align-items:center;justify-content:space-between;height:74px}
 .links{display:flex;gap:30px;font-weight:500;color:var(--muted);font-size:.95rem}
 .links a:hover{color:var(--navy)}
 .nav-actions{display:flex;gap:10px;align-items:center}
-.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:600 .82rem "Plus Jakarta Sans",sans-serif;cursor:pointer;color:var(--navy)}
+.lang{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--teal);background:rgba(20,163,154,.06);border-radius:999px;padding:8px 16px;font:600 .82rem "Plus Jakarta Sans",sans-serif;cursor:pointer;color:var(--navy)}
+.lang svg{width:16px;height:16px;color:var(--teal)}
+.lang:hover{background:var(--teal);color:#fff}.lang:hover svg{color:#fff}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 26px;font-weight:600;font-size:.97rem;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:inherit}
 .btn-primary{background:linear-gradient(135deg,var(--navy-2),var(--blue));color:#fff;box-shadow:0 12px 28px -12px rgba(21,89,184,.7)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(21,89,184,.75)}
@@ -138,14 +140,15 @@ h2{font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.25;color:var(--navy);margi
 
 /* booking */
 .book{padding-top:40px}
-.book-box{display:grid;grid-template-columns:1fr 1fr;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
-.book-info{background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 55%,#0e5c78 100%);color:#d5e2f5;padding:54px;position:relative;overflow:hidden}
+.book-box{display:grid;grid-template-columns:1fr;max-width:860px;margin-inline:auto;text-align:center;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.book-info{background:linear-gradient(150deg,var(--navy) 0%,var(--navy-2) 55%,#0e5c78 100%);color:#d5e2f5;padding:64px 54px;position:relative;overflow:hidden}
 .book-info h2{color:#fff}
 .book-info .eyebrow{color:var(--teal-2)}
-.book-info ul{list-style:none;margin:26px 0 34px;display:grid;gap:14px}
+.book-info ul{list-style:none;margin:30px 0 38px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px}
 .book-info li{display:flex;gap:12px;align-items:center}
 .book-info li svg{width:20px;height:20px;color:var(--teal-2);flex:none}
-.mail{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:14px 20px;border-radius:14px;color:#fff;font:600 1.02rem "Plus Jakarta Sans",sans-serif;direction:ltr;transition:background .2s}
+.mail{display:inline-flex;align-items:center;gap:14px;font-size:1.25rem!important;padding:18px 30px!important;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:14px 20px;border-radius:14px;color:#fff;font:600 1.02rem "Plus Jakarta Sans",sans-serif;direction:ltr;transition:background .2s}
+.mail-note{margin-top:16px;font-size:.88rem;color:#9fb3d4}
 .mail:hover{background:rgba(255,255,255,.15)}
 .mail svg{width:20px;height:20px;color:var(--teal-2)}
 form{background:#fff;padding:54px;display:grid;gap:16px}
@@ -195,7 +198,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <a href="#book" data-t="nav_contact">تواصل</a>
     </div>
     <div class="nav-actions">
-      <button class="lang" id="langBtn" aria-label="Switch language">EN</button>
+      <button class="lang" id="langBtn" aria-label="Switch language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langLbl">English</span></button>
       <a href="#book" class="btn btn-primary btn-sm" data-t="nav_cta">احجز استشارة</a>
     </div>
   </nav>
@@ -328,35 +331,15 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <div class="book-info">
         <span class="eyebrow" data-t="b_eyebrow">احجز استشارتك</span>
         <h2 data-t="b_title">خلّينا نبدأ بفهم بياناتك</h2>
-        <p data-t="b_lead">أرسل تفاصيل طلبك، وسيتم التواصل معك لتحديد موعد الاستشارة.</p>
+        <p data-t="b_lead">راسلنا على الإيميل مع وصف مختصر لاحتياجك، وسيتم التواصل معك لتحديد موعد الاستشارة.</p>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="b1">رد سريع على طلبك</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-t="b2">سرية كاملة لمعلوماتك</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.5-2.5v9L15 14M3 7h12v10H3z"/></svg><span data-t="b3">استشارة أونلاين أو حسب الاتفاق</span></li>
         </ul>
         <a class="mail" href="mailto:mrfarra@gmail.com?subject=Consultation%20Request%20-%20MR%20Analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>mrfarra@gmail.com</a>
+        <p class="mail-note" data-t="b_note">اضغط على الإيميل لإرسال طلبك مباشرة</p>
       </div>
-      <form id="bookForm" novalidate>
-        <h3 data-t="fm_title">طلب استشارة</h3>
-        <p data-t="fm_lead">املأ النموذج وسيُفتح بريدك برسالة جاهزة للإرسال.</p>
-        <div class="row">
-          <label><span data-t="fm_name">الاسم</span><input name="name" required></label>
-          <label><span data-t="fm_company">الشركة / الجهة</span><input name="company"></label>
-        </div>
-        <label><span data-t="fm_service">نوع الخدمة</span>
-          <select name="service">
-            <option data-t="o1">تحليل البيانات</option>
-            <option data-t="o2">لوحات المؤشرات (Dashboards)</option>
-            <option data-t="o3">التقارير الدورية</option>
-            <option data-t="o4">تنظيف وتجهيز البيانات</option>
-            <option data-t="o5">أتمتة العمليات</option>
-            <option data-t="o6">استشارة عامة / تدريب</option>
-          </select>
-        </label>
-        <label><span data-t="fm_msg">صف احتياجك باختصار</span><textarea name="message" required></textarea></label>
-        <button class="btn btn-primary" type="submit"><span data-t="fm_btn">إرسال طلب الاستشارة</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="note" data-t="fm_note">أو راسلنا مباشرة على mrfarra@gmail.com</p>
-      </form>
     </div>
   </div>
 </section>
@@ -397,11 +380,8 @@ st1t:"Consultation",st1d:"We understand your goals, challenges and data sources.
 st3t:"Analysis",st3d:"Extracting the patterns, KPIs and insights tied to your goals.",st4t:"Reporting",st4d:"Clear reports and dashboards with actionable recommendations.",
 i_eyebrow:"Industries",i_title:"Analysis that fits how your business works",
 in1:"Retail & Sales",in2:"E-commerce",in3:"Healthcare",in4:"Education",in5:"Non-profits",in6:"Finance & Accounting",in7:"Human Resources",in8:"Marketing",
-b_eyebrow:"Book a consultation",b_title:"Let's start by understanding your data",b_lead:"Send the details of your request and you'll be contacted to schedule your consultation.",
+b_eyebrow:"Book a consultation",b_title:"Let's start by understanding your data",b_lead:"Email your request with a short description of what you need, and you'll be contacted to schedule your consultation.",b_note:"Click the email to send your request directly",
 b1:"Fast response to your request",b2:"Complete confidentiality",b3:"Online consultation or as agreed",
-fm_title:"Consultation request",fm_lead:"Fill in the form and your email app will open with a ready-to-send message.",
-fm_name:"Name",fm_company:"Company / Organization",fm_service:"Service",fm_msg:"Briefly describe what you need",fm_btn:"Send consultation request",fm_note:"Or email directly: mrfarra@gmail.com",
-o1:"Data Analysis",o2:"Dashboards",o3:"Periodic Reporting",o4:"Data Cleaning & Preparation",o5:"Process Automation",o6:"General consulting / Training",
 ft:"All rights reserved"
 };
 const AR={};
@@ -412,7 +392,7 @@ function setLang(l){
   lang=l;const d=l==='ar'?AR:EN;
   document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{const v=d[el.dataset.t];if(v==null)return;el.hasAttribute('data-html')?el.innerHTML=v:el.textContent=v});
-  document.getElementById('langBtn').textContent=l==='ar'?'EN':'عربي';
+  document.getElementById('langLbl').textContent=l==='ar'?'English':'العربية';
   try{localStorage.setItem('mr_lang',l)}catch(e){}
 }
 document.getElementById('langBtn').onclick=()=>setLang(lang==='ar'?'en':'ar');
@@ -423,16 +403,6 @@ addEventListener('scroll',()=>document.querySelector('header').classList.toggle(
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-document.getElementById('bookForm').addEventListener('submit',e=>{
-  e.preventDefault();const f=e.target;
-  if(!f.name.value.trim()||!f.message.value.trim()){(f.name.value.trim()?f.message:f.name).focus();return}
-  const ar=lang==='ar';
-  const subject=(ar?'طلب استشارة – ':'Consultation Request – ')+f.service.value;
-  const body=(ar
-    ?`الاسم: ${f.name.value}\nالشركة: ${f.company.value||'-'}\nالخدمة: ${f.service.value}\n\nالتفاصيل:\n${f.message.value}`
-    :`Name: ${f.name.value}\nCompany: ${f.company.value||'-'}\nService: ${f.service.value}\n\nDetails:\n${f.message.value}`);
-  location.href=`mailto:mrfarra@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
 </script>
 </body>
 </html>
