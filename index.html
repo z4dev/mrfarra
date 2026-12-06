@@ -244,6 +244,27 @@ html[dir=rtl] #progress{transform-origin:right}
 .fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal);animation:ring 2.4s ease-out infinite}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+
+/* language switch transition */
+#curtain{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 50%,#0e6d7a 100%);clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}
+#curtain img{width:110px;opacity:0;transform:scale(.6) rotate(-8deg);filter:brightness(0) invert(1)}
+#curtain .lbl{position:absolute;top:calc(50% + 70px);color:#fff;font:700 1.05rem "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em;opacity:0}
+#curtain.in{animation:cin .55s cubic-bezier(.7,0,.3,1) forwards}
+#curtain.in img{animation:logoIn .5s .15s cubic-bezier(.2,.9,.3,1.3) forwards}
+#curtain.in .lbl{animation:lblIn .4s .25s ease forwards}
+#curtain.out{clip-path:circle(150% at var(--cx,50%) var(--cy,50%));animation:cout .6s cubic-bezier(.7,0,.3,1) forwards}
+#curtain.out img{opacity:1;transform:none;animation:logoOut .3s ease forwards}
+#curtain.out .lbl{opacity:1;animation:logoOut .25s ease forwards}
+@keyframes cin{to{clip-path:circle(150% at var(--cx,50%) var(--cy,50%))}}
+@keyframes cout{to{clip-path:circle(0% at 50% 50%)}}
+@keyframes logoIn{to{opacity:1;transform:none}}
+@keyframes lblIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes logoOut{to{opacity:0;transform:scale(.85)}}
+body.swapping [data-t]{animation:txtIn .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes txtIn{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.lang svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.lang.spin svg{transform:rotate(360deg)}
 @media (max-width:980px){.steps::before{display:none}.logos .wrap{flex-wrap:wrap}.marq{flex-basis:100%}}
 
 @media (max-width:980px){
@@ -267,6 +288,7 @@ html[dir=rtl] #progress{transform-origin:right}
 <body>
 
 <div id="progress"></div>
+<div id="curtain" aria-hidden="true"><img src="/assets/mark.png" alt=""><span class="lbl"></span></div>
 <header id="top">
   <nav class="wrap">
     <a href="#" class="brand"><img src="/assets/mark.png" alt="MR Analytics"><span>MR <b>Analytics</b></span></a>
@@ -475,7 +497,25 @@ function setLang(l){
   document.getElementById('langLbl').textContent=l==='ar'?'English':'العربية';
   try{localStorage.setItem('mr_lang',l)}catch(e){}
 }
-document.getElementById('langBtn').onclick=()=>setLang(lang==='ar'?'en':'ar');
+let busy=false;
+document.getElementById('langBtn').onclick=e=>{
+  const next=lang==='ar'?'en':'ar';
+  if(busy)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){setLang(next);return}
+  busy=true;
+  const btn=e.currentTarget,r=btn.getBoundingClientRect(),c=document.getElementById('curtain');
+  c.style.setProperty('--cx',(r.left+r.width/2)+'px');c.style.setProperty('--cy',(r.top+r.height/2)+'px');
+  c.querySelector('.lbl').textContent=next==='ar'?'العربية':'English';
+  btn.classList.add('spin');
+  c.className='in';
+  setTimeout(()=>{
+    setLang(next);
+    document.body.classList.remove('swapping');void document.body.offsetWidth;document.body.classList.add('swapping');
+    c.className='out';
+    setTimeout(()=>{c.className='';btn.classList.remove('spin');busy=false},620);
+    setTimeout(()=>document.body.classList.remove('swapping'),900);
+  },780);
+};
 if(lang!=='ar')setLang(lang);
 
 
