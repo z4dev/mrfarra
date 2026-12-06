@@ -168,6 +168,84 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 
+
+/* ===== premium layer ===== */
+#progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--blue),var(--teal-2));transform-origin:left;transform:scaleX(0)}
+html[dir=rtl] #progress{transform-origin:right}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none;animation:drift 18s ease-in-out infinite}
+.blob.b1{width:420px;height:420px;background:#7fe3da;top:-120px;inset-inline-start:-120px}
+.blob.b2{width:380px;height:380px;background:#9cc2ff;bottom:-140px;inset-inline-end:10%;animation-delay:-9s}
+@keyframes drift{33%{transform:translate(60px,40px) scale(1.08)}66%{transform:translate(-40px,20px) scale(.95)}}
+.chart svg path{stroke-dasharray:4 3}
+.chart svg .draw{stroke-dasharray:300;stroke-dashoffset:300;animation:draw 2.2s .6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart .dot{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{r:3.4;opacity:.6}}
+.hero-meta > div{display:flex;gap:12px;align-items:center}
+.hero-meta .mi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--teal);box-shadow:0 8px 20px -14px rgba(10,35,80,.4)}
+.hero-meta .mi svg{width:22px;height:22px}
+.shine{position:relative;overflow:hidden}
+.shine::before{content:"";position:absolute;top:0;bottom:0;width:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{inset-inline-start:-60%}100%{inset-inline-start:130%}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+.sec-head.center .eyebrow::after,.book-info .eyebrow::after{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--blue))}
+/* marquee tools */
+.logos .wrap{flex-wrap:nowrap}
+.marq{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq-track{display:flex;gap:14px;width:max-content;animation:marq 26s linear infinite;direction:ltr}
+.marq:hover .marq-track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.tool{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;white-space:nowrap}
+.tool svg{width:18px;height:18px;color:var(--teal)}
+/* cards premium */
+.card{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--line),var(--line)) border-box;border:1px solid transparent}
+.card:hover{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--blue),var(--teal)) border-box}
+.card .ico{transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.card:hover .ico{transform:translateY(-3px) rotate(-6deg) scale(1.06);background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff}
+.card .num{position:absolute;top:22px;inset-inline-end:26px;font:800 2.4rem "Plus Jakarta Sans",sans-serif;color:rgba(10,35,80,.05);transition:color .3s}
+.card:hover .num{color:rgba(20,163,154,.14)}
+/* about */
+.about-visual{position:relative}
+.about-visual::before{content:"";position:absolute;inset:-1px;border-radius:28px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--teal-2) 85%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.checks li .ck{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(15,194,180,.12);flex:none}
+.checks li .ck svg{width:16px;height:16px;margin:0}
+.checks li{align-items:center}
+/* steps */
+.steps{position:relative}
+.steps::before{content:"";position:absolute;top:58px;inset-inline:12%;height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 8px,transparent 8px 16px);opacity:.35}
+.step{background:#fff;border:1px solid var(--line);text-align:center;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.step::before{display:none}
+.step .si{position:relative;width:62px;height:62px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--navy-2),var(--teal));box-shadow:0 0 0 8px #fff,0 0 0 9px var(--line)}
+.step .si svg{width:26px;height:26px}
+.step .si b{position:absolute;top:-6px;inset-inline-end:-8px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--navy);font:800 .72rem "Plus Jakarta Sans",sans-serif;display:grid;place-items:center;border:1px solid var(--line)}
+/* industries */
+.ind{display:inline-flex;align-items:center;gap:9px}
+.ind svg{width:18px;height:18px;color:var(--teal);transition:color .2s}
+.ind:hover svg{color:var(--teal-2)}
+.ind:hover{transform:translateY(-2px)}
+/* booking glow */
+.book-box{position:relative;isolation:isolate;border:0;padding:2px;background:conic-gradient(from var(--a,0deg),var(--navy-2),var(--teal-2),var(--blue),var(--navy-2));animation:spin 8s linear infinite}
+.book-info{border-radius:28px}
+.book-info::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%);pointer-events:none}
+.book-info .big-ic{width:72px;height:72px;border-radius:22px;margin:0 auto 18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;box-shadow:0 18px 40px -16px rgba(15,194,180,.8);animation:bob 4s ease-in-out infinite}
+.book-info .big-ic svg{width:34px;height:34px}
+.mail{background:#fff!important;color:var(--navy)!important;border:0!important;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+.mail svg{color:var(--teal)!important}
+.mail:hover{transform:translateY(-2px) scale(1.02)}
+.mail{transition:transform .25s!important}
+/* floating email */
+.fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:55;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--blue),var(--teal));box-shadow:0 16px 34px -12px rgba(21,89,184,.7);transform:scale(0);transition:transform .35s cubic-bezier(.2,.9,.3,1.4)}
+.fab.show{transform:scale(1)}
+.fab svg{width:24px;height:24px}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
+@media (max-width:980px){.steps::before{display:none}.logos .wrap{flex-wrap:wrap}.marq{flex-basis:100%}}
+
 @media (max-width:980px){
   .hero-grid,.about-grid,.book-box{grid-template-columns:1fr}
   .services{grid-template-columns:1fr 1fr}
@@ -188,6 +266,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 </head>
 <body>
 
+<div id="progress"></div>
 <header id="top">
   <nav class="wrap">
     <a href="#" class="brand"><img src="/assets/mark.png" alt="MR Analytics"><span>MR <b>Analytics</b></span></a>
@@ -206,19 +285,20 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 
 <main>
 <section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap hero-grid">
     <div class="reveal">
       <span class="pill"><i></i><span data-t="hero_pill">أكثر من 15 عامًا في تحليل البيانات</span></span>
       <h1 data-t="hero_title" data-html>حوّل بياناتك إلى <span class="grad">قرارات واضحة</span> تدفع نمو عملك</h1>
       <p class="lead" data-t="hero_lead">أنا مازن الفرا، محلل بيانات بخبرة تتجاوز 15 عامًا. أساعد الشركات والمؤسسات على فهم أرقامها، وبناء تقارير ولوحات مؤشرات دقيقة، والوصول إلى رؤى قابلة للتنفيذ.</p>
       <div class="hero-cta">
-        <a href="#book" class="btn btn-primary"><span data-t="hero_cta1">احجز استشارتك الآن</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#book" class="btn btn-primary shine"><span data-t="hero_cta1">احجز استشارتك الآن</span><svg class="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#services" class="btn btn-ghost" data-t="hero_cta2">استعرض الخدمات</a>
       </div>
       <div class="hero-meta">
-        <div><strong dir="ltr" style="text-align:start">15+</strong><span data-t="m1">سنة خبرة</span></div>
-        <div><strong>360°</strong><span data-t="m2">من جمع البيانات إلى القرار</span></div>
-        <div><strong>1:1</strong><span data-t="m3">استشارة مباشرة وشخصية</span></div>
+        <div><span class="mi"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><div><strong dir="ltr" style="text-align:start"><span class="count" data-to="15">0</span>+</strong><span data-t="m1">سنة خبرة</span></div></div>
+        <div><span class="mi"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><strong>360°</strong><span data-t="m2">من جمع البيانات إلى القرار</span></div></div>
+        <div><span class="mi"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><div><strong>1:1</strong><span data-t="m3">استشارة مباشرة وشخصية</span></div></div>
       </div>
     </div>
 
@@ -240,7 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
           <div class="bar" style="height:66%;animation-delay:.35s"></div>
           <div class="bar" style="height:84%;animation-delay:.4s"></div>
           <div class="bar" style="height:94%;animation-delay:.45s"></div>
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2 70 L14 58 L26 62 L38 44 L50 50 L62 32 L74 36 L86 18 L98 6" fill="none" stroke="#0a2350" stroke-width="1.4" vector-effect="non-scaling-stroke" stroke-dasharray="4 3"/></svg>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="draw" pathLength="300" d="M2 70 L14 58 L26 62 L38 44 L50 50 L62 32 L74 36 L86 18 L98 6" fill="none" stroke="#0a2350" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
         </div>
       </div>
       <div class="float f1"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></div><div><b data-t="f1b">رؤية أوضح</b><span data-t="f1s">من البيانات الخام</span></div></div>
@@ -252,9 +332,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 <div class="logos">
   <div class="wrap">
     <p data-t="tools_label">أدوات وتقنيات أعمل بها يوميًا</p>
-    <div class="tools">
-      <span class="tool">Power BI</span><span class="tool">Excel</span><span class="tool">Python</span><span class="tool">Pandas</span><span class="tool">SQL</span><span class="tool">Tableau</span>
-    </div>
+    <div class="marq"><div class="marq-track"><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Power BI</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 10h18M3 15h18M9 5v14"/></svg>Excel</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>Python</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Pandas</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Tableau</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>Data Modeling</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg>Reporting</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Power BI</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z"/><path d="M3 10h18M3 15h18M9 5v14"/></svg>Excel</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg>Python</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Pandas</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg>Tableau</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg>Data Modeling</span><span class="tool"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg>Reporting</span></div></div>
   </div>
 </div>
 
@@ -266,12 +344,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <p data-t="s_lead">من تنظيف البيانات وتحليلها، إلى تقارير ولوحات مؤشرات تُقرأ في ثوانٍ.</p>
     </div>
     <div class="services">
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></div><h3 data-t="sv1t">تحليل البيانات</h3><p data-t="sv1d">تحليل وصفي وتشخيصي يكشف الأنماط والاتجاهات وأسباب تغيّر الأرقام.</p></article>
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></div><h3 data-t="sv2t">لوحات المؤشرات (Dashboards)</h3><p data-t="sv2d">لوحات تفاعلية على Power BI و Excel تعرض مؤشرات الأداء الأهم لحظة بلحظة.</p></article>
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3 data-t="sv3t">التقارير الدورية</h3><p data-t="sv3d">تقارير شهرية وربعية واضحة ومنظمة، جاهزة للعرض على الإدارة والمستثمرين.</p></article>
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h6"/><path d="m17 14 3 3-3 3"/></svg></div><h3 data-t="sv4t">تنظيف وتجهيز البيانات</h3><p data-t="sv4d">دمج المصادر المختلفة وتوحيدها ومعالجة الأخطاء والقيم الناقصة باستخدام Python و Pandas.</p></article>
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-t="sv5t">أتمتة العمليات</h3><p data-t="sv5d">أتمتة التقارير والمهام المتكررة في Excel و Python لتوفير ساعات من العمل اليدوي.</p></article>
-      <article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3 data-t="sv6t">الاستشارات والتدريب</h3><p data-t="sv6d">استشارات لبناء استراتيجية بيانات، وتدريب فرقكم على أدوات التحليل الحديثة.</p></article>
+      <article class="card reveal d1"><span class="num">01</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></svg></div><h3 data-t="sv1t">تحليل البيانات</h3><p data-t="sv1d">تحليل وصفي وتشخيصي يكشف الأنماط والاتجاهات وأسباب تغيّر الأرقام.</p></article>
+      <article class="card reveal d2"><span class="num">02</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></div><h3 data-t="sv2t">لوحات المؤشرات (Dashboards)</h3><p data-t="sv2d">لوحات تفاعلية على Power BI و Excel تعرض مؤشرات الأداء الأهم لحظة بلحظة.</p></article>
+      <article class="card reveal d3"><span class="num">03</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3 data-t="sv3t">التقارير الدورية</h3><p data-t="sv3d">تقارير شهرية وربعية واضحة ومنظمة، جاهزة للعرض على الإدارة والمستثمرين.</p></article>
+      <article class="card reveal d1"><span class="num">04</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h6"/><path d="m17 14 3 3-3 3"/></svg></div><h3 data-t="sv4t">تنظيف وتجهيز البيانات</h3><p data-t="sv4d">دمج المصادر المختلفة وتوحيدها ومعالجة الأخطاء والقيم الناقصة باستخدام Python و Pandas.</p></article>
+      <article class="card reveal d2"><span class="num">05</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-t="sv5t">أتمتة العمليات</h3><p data-t="sv5d">أتمتة التقارير والمهام المتكررة في Excel و Python لتوفير ساعات من العمل اليدوي.</p></article>
+      <article class="card reveal d3"><span class="num">06</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3 data-t="sv6t">الاستشارات والتدريب</h3><p data-t="sv6d">استشارات لبناء استراتيجية بيانات، وتدريب فرقكم على أدوات التحليل الحديثة.</p></article>
     </div>
   </div>
 </section>
@@ -289,10 +367,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <p data-t="a_p1">على مدار أكثر من 15 عامًا، عملت مع بيانات من قطاعات مختلفة، وتعلمت أن قيمة البيانات الحقيقية لا تظهر في الجداول، بل في القرارات التي تُبنى عليها.</p>
       <p data-t="a_p2">في MR Analytics أقدّم لك تحليلًا دقيقًا وتقارير واضحة بلغة يفهمها الجميع، مع تركيز على ما يهم عملك فعلًا.</p>
       <ul class="checks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span data-t="c1">دقة عالية في التحليل والنتائج</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span data-t="c2">سرية تامة لبياناتك</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span data-t="c3">تسليم في المواعيد المتفق عليها</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg><span data-t="c4">تواصل مباشر بالعربية والإنجليزية</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span><span data-t="c1">دقة عالية في التحليل والنتائج</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span><span data-t="c2">سرية تامة لبياناتك</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span><span data-t="c3">تسليم في المواعيد المتفق عليها</span></li>
+        <li><span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span><span data-t="c4">تواصل مباشر بالعربية والإنجليزية</span></li>
       </ul>
     </div>
   </div>
@@ -305,10 +383,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <h2 data-t="p_title">أربع خطوات من السؤال إلى القرار</h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><h3 data-t="st1t">الاستشارة</h3><p data-t="st1d">نتعرف على أهدافك وتحدياتك ومصادر بياناتك.</p></div>
-      <div class="step reveal"><h3 data-t="st2t">التجهيز</h3><p data-t="st2d">جمع البيانات وتنظيفها وتوحيدها في مصدر واحد موثوق.</p></div>
-      <div class="step reveal"><h3 data-t="st3t">التحليل</h3><p data-t="st3d">استخراج الأنماط والمؤشرات والرؤى المرتبطة بأهدافك.</p></div>
-      <div class="step reveal"><h3 data-t="st4t">التقرير</h3><p data-t="st4d">تسليم تقارير ولوحات واضحة مع توصيات قابلة للتنفيذ.</p></div>
+      <div class="step reveal d1"><div class="si"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><b>01</b></div><h3 data-t="st1t">الاستشارة</h3><p data-t="st1d">نتعرف على أهدافك وتحدياتك ومصادر بياناتك.</p></div>
+      <div class="step reveal d2"><div class="si"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></svg><b>02</b></div><h3 data-t="st2t">التجهيز</h3><p data-t="st2d">جمع البيانات وتنظيفها وتوحيدها في مصدر واحد موثوق.</p></div>
+      <div class="step reveal d3"><div class="si"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><b>03</b></div><h3 data-t="st3t">التحليل</h3><p data-t="st3d">استخراج الأنماط والمؤشرات والرؤى المرتبطة بأهدافك.</p></div>
+      <div class="step reveal d4"><div class="si"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><b>04</b></div><h3 data-t="st4t">التقرير</h3><p data-t="st4d">تسليم تقارير ولوحات واضحة مع توصيات قابلة للتنفيذ.</p></div>
     </div>
   </div>
 </section>
@@ -320,7 +398,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
       <h2 data-t="i_title">تحليل يناسب طبيعة عملك</h2>
     </div>
     <div class="inds reveal">
-      <span class="ind" data-t="in1">التجارة والمبيعات</span><span class="ind" data-t="in2">التجارة الإلكترونية</span><span class="ind" data-t="in3">الرعاية الصحية</span><span class="ind" data-t="in4">التعليم</span><span class="ind" data-t="in5">المنظمات غير الربحية</span><span class="ind" data-t="in6">المالية والمحاسبة</span><span class="ind" data-t="in7">الموارد البشرية</span><span class="ind" data-t="in8">التسويق</span>
+      <span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg><span data-t="in1">التجارة والمبيعات</span></span><span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-t="in2">التجارة الإلكترونية</span></span><span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l8.8 8.8 8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/><path d="M8 12h2l1-2 2 4 1-2h2"/></svg><span data-t="in3">الرعاية الصحية</span></span><span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg><span data-t="in4">التعليم</span></span><span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/></svg><span data-t="in5">المنظمات غير الربحية</span></span><span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg><span data-t="in6">المالية والمحاسبة</span></span><span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.8.2 5 2.2 5 5"/></svg><span data-t="in7">الموارد البشرية</span></span><span class="ind"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/></svg><span data-t="in8">التسويق</span></span>
     </div>
   </div>
 </section>
@@ -329,6 +407,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
   <div class="wrap">
     <div class="book-box reveal">
       <div class="book-info">
+        <div class="big-ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
         <span class="eyebrow" data-t="b_eyebrow">احجز استشارتك</span>
         <h2 data-t="b_title">خلّينا نبدأ بفهم بياناتك</h2>
         <p data-t="b_lead">راسلنا على الإيميل مع وصف مختصر لاحتياجك، وسيتم التواصل معك لتحديد موعد الاستشارة.</p>
@@ -337,7 +416,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-t="b2">سرية كاملة لمعلوماتك</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l4.5-2.5v9L15 14M3 7h12v10H3z"/></svg><span data-t="b3">استشارة أونلاين أو حسب الاتفاق</span></li>
         </ul>
-        <a class="mail" href="mailto:mrfarra@gmail.com?subject=Consultation%20Request%20-%20MR%20Analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>mrfarra@gmail.com</a>
+        <a class="mail shine" href="mailto:mrfarra@gmail.com?subject=Consultation%20Request%20-%20MR%20Analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>mrfarra@gmail.com</a>
         <p class="mail-note" data-t="b_note">اضغط على الإيميل لإرسال طلبك مباشرة</p>
       </div>
     </div>
@@ -345,6 +424,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:2
 </section>
 </main>
 
+<a class="fab" id="fab" href="mailto:mrfarra@gmail.com?subject=Consultation%20Request%20-%20MR%20Analytics" aria-label="Email"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
 <footer>
   <div class="wrap">
     <a href="#" class="brand"><img src="/assets/mark.png" alt=""><span>MR <b>Analytics</b></span></a>
@@ -398,6 +478,12 @@ function setLang(l){
 document.getElementById('langBtn').onclick=()=>setLang(lang==='ar'?'en':'ar');
 if(lang!=='ar')setLang(lang);
 
+
+const prog=document.getElementById('progress'),fab=document.getElementById('fab'),bookEl=document.getElementById('book');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${scrollY/(h.scrollHeight-innerHeight)})`;
+  const r=bookEl.getBoundingClientRect();fab.classList.toggle('show',scrollY>600&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
+document.querySelectorAll('.count').forEach(el=>{const to=+el.dataset.to,t0=performance.now()+400;
+  (function tick(t){const p=Math.min(Math.max((t-t0)/1400,0),1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0)});
 document.getElementById('yr').textContent=new Date().getFullYear();
 addEventListener('scroll',()=>document.querySelector('header').classList.toggle('scrolled',scrollY>10),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
