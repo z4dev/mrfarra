@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0a2350; --navy-2:#0d2f6b; --blue:#1559b8; --teal:#14a39a; --teal-2:#0fc2b4;
@@ -20,8 +20,8 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Cairo","Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased}
-html[lang=en] body{font-family:"Plus Jakarta Sans","Cairo",system-ui,sans-serif}
+body{font-family:"IBM Plex Sans Arabic","Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.7;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 .wrap{width:min(1160px,92%);margin-inline:auto}
@@ -320,11 +320,16 @@ body.menu-open .drawer-foot{opacity:1;transform:none}
   .fab{bottom:16px;inset-inline-end:16px}
 }
 
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .eyebrow,html[lang=ar] .btn,html[lang=ar] .drawer nav a,html[lang=ar] .about-visual small{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif}
+html[lang=ar] h1{font-weight:700;line-height:1.3;letter-spacing:-.01em}
+html[lang=ar] h2{font-weight:700;line-height:1.35}
+html[lang=ar] h3{font-weight:600}
+html[lang=ar] .btn{font-weight:500}
 /* language switch transition */
 #curtain{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 50%,#0e6d7a 100%);clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}
 #curtain img{width:110px;opacity:0;transform:scale(.6) rotate(-8deg);filter:brightness(0) invert(1)}
-#curtain .lbl{position:absolute;top:calc(50% + 70px);color:#fff;font:700 1.05rem "Plus Jakarta Sans","Cairo",sans-serif;letter-spacing:.04em;opacity:0}
+#curtain .lbl{position:absolute;top:calc(50% + 70px);color:#fff;font:700 1.05rem "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;letter-spacing:.04em;opacity:0}
 #curtain.in{animation:cin .55s cubic-bezier(.7,0,.3,1) forwards}
 #curtain.in img{animation:logoIn .5s .15s cubic-bezier(.2,.9,.3,1.3) forwards}
 #curtain.in .lbl{animation:lblIn .4s .25s ease forwards}
