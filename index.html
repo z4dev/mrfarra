@@ -245,6 +245,81 @@ html[dir=rtl] #progress{transform-origin:right}
 @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}.reveal.d5{transition-delay:.4s}
 
+
+/* ===== mobile menu ===== */
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;position:relative;z-index:80;transition:background .3s,border-color .3s}
+.burger span{position:absolute;inset-inline-start:12px;width:20px;height:2px;border-radius:2px;background:var(--navy);transition:transform .4s cubic-bezier(.7,0,.3,1),opacity .2s,top .4s cubic-bezier(.7,0,.3,1),width .3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px;width:14px}.burger span:nth-child(3){top:27px}
+body.menu-open .burger{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+body.menu-open .burger span{background:#fff;width:20px}
+body.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .burger span:nth-child(2){opacity:0;transform:translateX(10px)}
+body.menu-open .burger span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:70;background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 60%,#0e6d7a 130%);color:#fff;display:flex;flex-direction:column;padding:96px 28px 32px;clip-path:circle(0% at var(--mx,90%) 36px);transition:clip-path .6s cubic-bezier(.7,0,.3,1);overflow-y:auto}
+.drawer::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 70%);pointer-events:none}
+body.menu-open .drawer{clip-path:circle(150% at var(--mx,90%) 36px)}
+body.menu-open{overflow:hidden}
+body.menu-open header{z-index:90;background:transparent;border-color:transparent;backdrop-filter:none}
+body.menu-open .brand span{color:#fff}
+body.menu-open .brand img{filter:brightness(0) invert(1)}
+body.menu-open #progress{opacity:0}
+.drawer nav{display:grid;grid-template-columns:1fr;justify-content:stretch;align-items:stretch;gap:10px;height:auto;position:relative;width:100%}
+.drawer nav a{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:1.15rem;font-weight:600;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1),background .2s}
+.drawer nav a:active,.drawer nav a:hover{background:rgba(255,255,255,.12)}
+.drawer nav a .di{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(15,194,180,.15);color:var(--teal-2);flex:none}
+.drawer nav a .di svg{width:21px;height:21px}
+.drawer nav a .chev{margin-inline-start:auto;width:18px;height:18px;opacity:.5}
+html[dir=rtl] .drawer nav a .chev{transform:scaleX(-1)}
+body.menu-open .drawer nav a{opacity:1;transform:none}
+body.menu-open .drawer nav a:nth-child(1){transition-delay:.18s}body.menu-open .drawer nav a:nth-child(2){transition-delay:.24s}
+body.menu-open .drawer nav a:nth-child(3){transition-delay:.3s}body.menu-open .drawer nav a:nth-child(4){transition-delay:.36s}
+.drawer-foot{margin-top:auto;padding-top:28px;display:grid;gap:12px;position:relative;opacity:0;transform:translateY(16px);transition:opacity .4s .42s,transform .5s .42s}
+body.menu-open .drawer-foot{opacity:1;transform:none}
+.drawer-foot .btn{justify-content:center;padding:16px}
+.drawer-foot .btn-mail{background:#fff;color:var(--navy);direction:ltr}
+.drawer-foot .btn-mail svg{color:var(--teal)}
+.drawer-foot .btn-lang{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)}
+.drawer-foot small{text-align:center;color:#9fb3d4;font-size:.8rem}
+
+@media (max-width:980px){
+  .burger{display:block}
+  .nav-actions .btn,.nav-actions .lang{display:none}
+  .hero{text-align:start}
+}
+@media (max-width:620px){
+  nav{height:64px}
+  .brand img{height:32px}.brand{font-size:1.02rem}
+  h1{font-size:2.15rem;margin:18px 0 14px}
+  .lead{font-size:1.02rem}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{justify-content:center;padding:16px}
+  .hero-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:32px}
+  .hero-meta > div{flex-direction:column;align-items:center;text-align:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 6px}
+  .hero-meta strong{font-size:1.4rem;text-align:center!important}
+  .hero-meta span[data-t]{font-size:.72rem;line-height:1.35;display:block}
+  .hero-meta .mi{width:36px;height:36px;box-shadow:none}
+  .hero-meta .mi svg{width:18px;height:18px}
+  .hero-grid{gap:56px}
+  .dash{margin-inline:0;padding:18px}
+  .kpi{padding:10px 8px}.kpi b{font-size:.98rem}
+  .chart{height:130px}
+  .float{font-size:.72rem;padding:8px 10px}.float .ic{width:28px;height:28px}
+  .f1{top:-30px;inset-inline-start:auto;inset-inline-end:8px}.f2{bottom:-22px;inset-inline-end:auto;inset-inline-start:8px}
+  .logos .wrap{gap:14px}.logos p{width:100%;text-align:center}
+  .sec-head{margin-bottom:34px}
+  h2{font-size:1.65rem}
+  .services{gap:14px}.card{padding:22px}
+  .about-visual{padding:28px}.about-visual .years{font-size:3.4rem}
+  .about-grid{gap:40px}
+  .steps{gap:14px}
+  .inds{gap:8px}.ind{padding:9px 14px;font-size:.88rem}
+  .book-info{padding:44px 22px}
+  .book-info ul{flex-direction:column;align-items:center;gap:12px}
+  .mail{font-size:1.02rem!important;padding:15px 20px!important;width:100%;justify-content:center}
+  footer .wrap{flex-direction:column;text-align:center}
+  .fab{bottom:16px;inset-inline-end:16px}
+}
+
 /* language switch transition */
 #curtain{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;
   background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 50%,#0e6d7a 100%);clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}
@@ -301,9 +376,19 @@ body.swapping [data-t]{animation:txtIn .7s cubic-bezier(.2,.8,.2,1) both}
     <div class="nav-actions">
       <button class="lang" id="langBtn" aria-label="Switch language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langLbl">English</span></button>
       <a href="#book" class="btn btn-primary btn-sm" data-t="nav_cta">احجز استشارة</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav><a href="#services"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span data-t="nav_services">الخدمات</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a><a href="#about"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><span data-t="nav_about">عن مازن</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a><a href="#process"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span data-t="nav_process">آلية العمل</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a><a href="#book"><span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span data-t="nav_contact">تواصل</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></nav>
+  <div class="drawer-foot">
+    <a class="btn btn-mail" href="mailto:mrfarra@gmail.com?subject=Consultation%20Request%20-%20MR%20Analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>mrfarra@gmail.com</a>
+    <button class="btn btn-lang" id="langBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="langLbl2">English</span></button>
+    <small data-t="dr_note">احجز استشارتك عبر الإيميل</small>
+  </div>
+</div>
+
 
 <main>
 <section class="hero">
@@ -484,7 +569,7 @@ i_eyebrow:"Industries",i_title:"Analysis that fits how your business works",
 in1:"Retail & Sales",in2:"E-commerce",in3:"Healthcare",in4:"Education",in5:"Non-profits",in6:"Finance & Accounting",in7:"Human Resources",in8:"Marketing",
 b_eyebrow:"Book a consultation",b_title:"Let's start by understanding your data",b_lead:"Email your request with a short description of what you need, and you'll be contacted to schedule your consultation.",b_note:"Click the email to send your request directly",
 b1:"Fast response to your request",b2:"Complete confidentiality",b3:"Online consultation or as agreed",
-ft:"All rights reserved"
+ft:"All rights reserved",dr_note:"Book your consultation by email"
 };
 const AR={};
 document.querySelectorAll('[data-t]').forEach(el=>AR[el.dataset.t]=el.hasAttribute('data-html')?el.innerHTML:el.textContent);
@@ -494,11 +579,11 @@ function setLang(l){
   lang=l;const d=l==='ar'?AR:EN;
   document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{const v=d[el.dataset.t];if(v==null)return;el.hasAttribute('data-html')?el.innerHTML=v:el.textContent=v});
-  document.getElementById('langLbl').textContent=l==='ar'?'English':'العربية';
+  document.getElementById('langLbl').textContent=l==='ar'?'English':'العربية';document.getElementById('langLbl2').textContent=l==='ar'?'English':'العربية';
   try{localStorage.setItem('mr_lang',l)}catch(e){}
 }
 let busy=false;
-document.getElementById('langBtn').onclick=e=>{
+const langClick=e=>{
   const next=lang==='ar'?'en':'ar';
   if(busy)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){setLang(next);return}
@@ -519,6 +604,16 @@ document.getElementById('langBtn').onclick=e=>{
 if(lang!=='ar')setLang(lang);
 
 
+
+document.getElementById('langBtn').onclick=langClick;
+const burger=document.getElementById('burger'),drawer=document.getElementById('drawer');
+function menu(open){document.body.classList.toggle('menu-open',open);burger.setAttribute('aria-expanded',open);drawer.setAttribute('aria-hidden',!open);
+  const r=burger.getBoundingClientRect();drawer.style.setProperty('--mx',(r.left+r.width/2)+'px')}
+burger.onclick=()=>menu(!document.body.classList.contains('menu-open'));
+drawer.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>menu(false)));
+document.getElementById('langBtn2').onclick=e=>{menu(false);setTimeout(()=>langClick({currentTarget:burger}),350)};
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('resize',()=>{if(innerWidth>980)menu(false)});
 const prog=document.getElementById('progress'),fab=document.getElementById('fab'),bookEl=document.getElementById('book');
 addEventListener('scroll',()=>{const h=document.documentElement;prog.style.transform=`scaleX(${scrollY/(h.scrollHeight-innerHeight)})`;
   const r=bookEl.getBoundingClientRect();fab.classList.toggle('show',scrollY>600&&!(r.top<innerHeight&&r.bottom>0))},{passive:true});
